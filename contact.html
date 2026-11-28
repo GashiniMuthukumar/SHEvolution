@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HER WORLD | SHEvolution</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #fff0f6;
+            line-height: 1.7;
+
+            background:
+                linear-gradient(
+                    rgba(8, 3, 9, 0.90),
+                    rgba(17, 3, 12, 0.94)
+                ),
+                url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: rgba(5, 5, 7, 0.97);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            border-bottom: 1px solid #492035;
+        }
+
+        .logo {
+            color: #ff75b5;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #d9a1ff;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffe8f2;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ff75b5;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+        }
+
+        .small-title {
+            color: #d9a1ff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            color: #ff75b5;
+            font-size: clamp(38px, 6vw, 58px);
+            margin: 15px 0;
+            text-shadow: 0 0 25px rgba(255, 75, 150, 0.2);
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: auto;
+            color: #f4dce8;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hero-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #ff75b5, #d9a1ff);
+            margin: 25px auto;
+            border-radius: 10px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 17px;
+            border: 1px solid #75405c;
+            border-radius: 30px;
+            color: #ffb5d6;
+            font-size: 13px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            text-align: center;
+            max-width: 850px;
+            width: 90%;
+            margin: 0 auto 40px;
+        }
+
+        .intro h2 {
+            color: #ff75b5;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #e2d2dc;
+        }
+
+        /* NEWS AREA */
+
+        .news-container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        .news-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .news-top h2 {
+            color: #ff9bc9;
+            font-size: 25px;
+        }
+
+        .refresh-btn {
+            padding: 11px 20px;
+            border: 1px solid #b94b80;
+            border-radius: 25px;
+            background: #351426;
+            color: #fff0f6;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: #87275e;
+            transform: translateY(-2px);
+        }
+
+        /* CATEGORY BUTTONS */
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 10px 18px;
+            border: 1px solid #66304b;
+            border-radius: 25px;
+            background: rgba(20, 10, 19, 0.95);
+            color: #ffe8f2;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(120deg, #f05b9f, #87275e);
+            border-color: #ff75b5;
+            color: white;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 28px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #66304b;
+            border-radius: 13px;
+            background: #100b10;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #ff75b5;
+            box-shadow: 0 0 0 3px rgba(255, 117, 181, 0.15);
+        }
+
+        .search-box input::placeholder {
+            color: #c5a9b9;
+        }
+
+        /* NEWS GRID */
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 50px;
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            background: rgba(14, 9, 15, 0.96);
+            border: 1px solid #54233d;
+            border-radius: 20px;
+            padding: 23px;
+            transition: 0.3s;
+            min-height: 260px;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff75b5;
+            box-shadow: 0 12px 30px rgba(255, 75, 150, 0.12);
+        }
+
+        .news-category {
+            display: inline-block;
+            align-self: flex-start;
+            background: #351426;
+            color: #ff9bc9;
+            border: 1px solid #66304b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .news-card h3 {
+            color: #ffe8f2;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .news-description {
+            color: #d8c5d1;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 17px;
+        }
+
+        .news-meta {
+            color: #bda7b5;
+            font-size: 11px;
+            margin-top: auto;
+            margin-bottom: 13px;
+        }
+
+        .read-link {
+            display: inline-block;
+            color: #ff8fc0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .read-link:hover {
+            color: #d9a1ff;
+            text-decoration: underline;
+        }
+
+        /* LOADING AND MESSAGES */
+
+        .status {
+            text-align: center;
+            background: rgba(14, 9, 15, 0.95);
+            border: 1px solid #54233d;
+            border-radius: 18px;
+            padding: 35px 20px;
+            color: #ffb5d6;
+            margin-bottom: 45px;
+        }
+
+        .status p {
+            color: #d8c5d1;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .status button {
+            margin-top: 17px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* QUOTE */
+
+        .quote-section {
+            width: 90%;
+            max-width: 950px;
+            margin: 15px auto 65px;
+            padding: 40px 30px;
+            text-align: center;
+            background: linear-gradient(
+                120deg,
+                rgba(75, 25, 53, 0.9),
+                rgba(27, 12, 29, 0.95)
+            );
+            border: 1px solid #70405a;
+            border-radius: 22px;
+        }
+
+        .quote-section h2 {
+            color: #ff80ab;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .quote-section p {
+            color: #f1dce7;
+            font-size: 17px;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            background: rgba(5, 5, 7, 0.98);
+            color: #ead8e3;
+            line-height: 2;
+            border-top: 1px solid #492035;
+        }
+
+        footer h3 {
+            color: #ff75b5;
+            font-size: 23px;
+        }
+
+        footer a {
+            color: #ff8fc0;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 13px;
+        }
+
+        footer a:hover {
+            color: #d9a1ff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .logo {
+                font-size: 25px;
+            }
+
+            nav {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-top {
+                align-items: flex-start;
+            }
+
+            .quote-section {
+                padding: 28px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">
+            SHE<span>volution</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="history.html">Our History</a>
+            <a href="rights.html">Women's Rights</a>
+            <a href="take-action.html">Take Action</a>
+            <a href="about.html">About</a>
+            <a href="safety.html">Safety</a>
+            <a href="careers.html">Careers</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="contact.html" class="active">HER WORLD</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <p class="small-title">SHEVOLUTION PRESENTS</p>
+
+        <h1>HER WORLD</h1>
+
+        <p>
+            The world is changing, and women are shaping it.
+            Discover the latest stories, achievements,
+            discoveries and developments that matter to women.
+        </p>
+
+        <div class="hero-line"></div>
+
+        <span class="hero-tag">
+            🌷 Women's News • Stories • Progress
+        </span>
+
+    </section>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <h2>The World Through Her Eyes</h2>
+
+        <p>
+            Stay informed about women making a difference
+            in science, education, sports, leadership and society.
+            Every headline tells a story of progress.
+        </p>
+
+    </section>
+
+    <!-- NEWS SECTION -->
+
+    <main class="news-container">
+
+        <div class="news-top">
+
+            <h2>📰 Latest Headlines</h2>
+
+            <button class="refresh-btn" id="refreshBtn">
+                ↻ Refresh News
+            </button>
+
+        </div>
+
+        <!-- CATEGORIES -->
+
+        <div class="categories">
+
+            <button class="category-btn active" data-category="all">
+                All News
+            </button>
+
+            <button class="category-btn" data-category="india">
+                🇮🇳 India
+            </button>
+
+            <button class="category-btn" data-category="global">
+                🌍 Global
+            </button>
+
+            <button class="category-btn" data-category="education">
+                🎓 Education
+            </button>
+
+            <button class="category-btn" data-category="science">
+                🔬 Science
+            </button>
+
+            <button class="category-btn" data-category="sports">
+                🏆 Sports
+            </button>
+
+            <button class="category-btn" data-category="rights">
+                ⚖️ Women's Rights
+            </button>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="🔍 Search women's news..."
+            >
+
+        </div>
+
+        <!-- NEWS STATUS -->
+
+        <div class="status" id="statusBox">
+
+            <h3>🌸 Bringing You the Latest Stories</h3>
+
+            <p>Please wait while we fetch the latest headlines.</p>
+
+        </div>
+
+        <!-- NEWS CARDS -->
+
+        <div class="news-grid" id="newsGrid"></div>
+
+    </main>
+
+    <!-- QUOTE -->
+
+    <section class="quote-section">
+
+        <h2>Her Story. Her Strength. Her Future.</h2>
+
+        <p>
+            "When women move forward, the world moves forward."
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>SHEvolution 🌷</h3>
+
+        <p>Her Voice. Her Power. Her Evolution.</p>
+
+        <p>
+            © 2026 SHEvolution | Empowering women, inspiring change.
+        </p>
+
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="history.html">Our History</a> |
+            <a href="rights.html">Women's Rights</a> |
+            <a href="take-action.html">Take Action</a>
+        </p>
+
+        <p style="font-size:11px; color:#bda7b5;">
+            News headlines are provided by Google News.
+            Articles belong to their original publishers.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const newsGrid = document.getElementById("newsGrid");
+        const statusBox = document.getElementById("statusBox");
+        const refreshBtn = document.getElementById("refreshBtn");
+        const searchInput = document.getElementById("searchInput");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+
+        const API = "https://api.rss2json.com/v1/api.json?rss_url=";
+
+        const feeds = {
+
+            all:
+                "https://news.google.com/rss/search?q=women+news&hl=en-IN&gl=IN&ceid=IN:en",
+
+            india:
+                "https://news.google.com/rss/search?q=women+India&hl=en-IN&gl=IN&ceid=IN:en",
+
+            global:
+                "https://news.google.com/rss/search?q=women+world+news&hl=en&gl=US&ceid=US:en",
+
+            education:
+                "https://news.google.com/rss/search?q=women+education+scholarships&hl=en-IN&gl=IN&ceid=IN:en",
+
+            science:
+                "https://news.google.com/rss/search?q=women+science+research&hl=en&gl=US&ceid=US:en",
+
+            sports:
+                "https://news.google.com/rss/search?q=women+sports&hl=en-IN&gl=IN&ceid=IN:en",
+
+            rights:
+                "https://news.google.com/rss/search?q=women+rights+equality&hl=en&gl=US&ceid=US:en"
+
+        };
+
+        let currentCategory = "all";
+        let newsData = [];
+        let cachedNews = {};
+
+        // SHOW STATUS MESSAGE
+
+        function showStatus(title, description) {
+
+            statusBox.classList.remove("hidden");
+
+            statusBox.innerHTML = "";
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = description;
+
+            statusBox.appendChild(heading);
+            statusBox.appendChild(paragraph);
+
+        }
+
+        // FETCH NEWS
+
+        async function loadNews(category, forceRefresh = false) {
+
+            currentCategory = category;
+
+            newsGrid.innerHTML = "";
+
+            searchInput.value = "";
+
+            if (!forceRefresh && cachedNews[category]) {
+
+                newsData = cachedNews[category];
+
+                displayNews(newsData);
+
+                return;
+            }
+
+            showStatus(
+                "🌸 Loading Latest News",
+                "Fetching headlines from Google News..."
+            );
+
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = "Loading...";
+
+            try {
+
+                const feedURL = API + encodeURIComponent(feeds[category]);
+
+                const response = await fetch(feedURL);
+
+                if (!response.ok) {
+                    throw new Error("Network request failed");
+                }
+
+                const data = await response.json();
+
+                if (data.status !== "ok" || !Array.isArray(data.items)) {
+                    throw new Error("News feed unavailable");
+                }
+
+                newsData = data.items.map(function(item) {
+
+                    return {
+                        title: item.title || "Untitled news article",
+                        link: item.link || "",
+                        description: item.description || "",
+                        pubDate: item.pubDate || "",
+                        author: item.author || "News publisher"
+                    };
+
+                }).filter(function(item) {
+                    return item.link !== "";
+                });
+
+                cachedNews[category] = newsData;
+
+                displayNews(newsData);
+
+            }
+
+            catch (error) {
+
+                showStatus(
+                    "Unable to Load News",
+                    "The news service may be temporarily unavailable. Check your internet connection and try refreshing."
+                );
+
+            }
+
+            finally {
+
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = "↻ Refresh News";
+
+            }
+
+        }
+
+        // REMOVE HTML FROM NEWS DESCRIPTIONS
+
+        function cleanDescription(description) {
+
+            const parser = new DOMParser();
+
+            const documentData = parser.parseFromString(
+                description,
+                "text/html"
+            );
+
+            return documentData.body.textContent.trim();
+
+        }
+
+        // FORMAT DATE
+
+        function formatDate(dateValue) {
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return "Date unavailable";
+            }
+
+            return date.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+
+        }
+
+        // DISPLAY NEWS
+
+        function displayNews(items) {
+
+            newsGrid.innerHTML = "";
+
+            statusBox.classList.add("hidden");
+
+            if (items.length === 0) {
+
+                showStatus(
+                    "No Headlines Found",
+                    "Try another category or a different search."
+                );
+
+                return;
+            }
+
+            items.forEach(function(item) {
+
+                const card = document.createElement("article");
+                card.className = "news-card";
+
+                const category = document.createElement("span");
+                category.className = "news-category";
+                category.textContent = categoryName(currentCategory);
+
+                const title = document.createElement("h3");
+                title.textContent = item.title;
+
+                const description = document.createElement("p");
+                description.className = "news-description";
+
+                let cleanText = cleanDescription(item.description);
+
+                if (cleanText.length > 170) {
+                    cleanText = cleanText.substring(0, 170) + "...";
+                }
+
+                description.textContent =
+                    cleanText || "Open the original article to read the full story.";
+
+                const meta = document.createElement("p");
+                meta.className = "news-meta";
+
+                meta.textContent =
+                    "Published: " + formatDate(item.pubDate);
+
+                const link = document.createElement("a");
+                link.className = "read-link";
+                link.textContent = "Read Full Article ↗";
+                link.href = item.link;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                card.appendChild(category);
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(meta);
+                card.appendChild(link);
+
+                newsGrid.appendChild(card);
+
+            });
+
+        }
+
+        // CATEGORY NAME
+
+        function categoryName(category) {
+
+            const names = {
+                all: "Latest News",
+                india: "India",
+                global: "Global",
+                education: "Education",
+                science: "Science",
+                sports: "Sports",
+                rights: "Women's Rights"
+            };
+
+            return names[category] || "Women's News";
+
+        }
+
+        // CATEGORY BUTTONS
+
+        categoryButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                categoryButtons.forEach(function(item) {
+                    item.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                const selectedCategory = button.dataset.category;
+
+                loadNews(selectedCategory);
+
+            });
+
+        });
+
+        // SEARCH NEWS
+
+        searchInput.addEventListener("input", function() {
+
+            const searchText = searchInput.value.toLowerCase().trim();
+
+            const filteredNews = newsData.filter(function(item) {
+
+                return (
+                    item.title.toLowerCase().includes(searchText) ||
+                    cleanDescription(item.description).toLowerCase().includes(searchText)
+                );
+
+            });
+
+            displayNews(filteredNews);
+
+        });
+
+        // REFRESH NEWS
+
+        refreshBtn.addEventListener("click", function() {
+
+            loadNews(currentCategory, true);
+
+        });
+
+        // INITIAL NEWS
+
+        loadNews("all");
+
+    </script>
+
+</body>
+</html>

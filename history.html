@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History & Voices of Change | SHEvolution</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body {
+            margin: 0;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(10, 8, 14, 0.82),
+                    rgba(20, 8, 19, 0.90)
+                ),
+                url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        nav {
+            background-color: #09080a;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #49303e;
+        }
+
+        nav a {
+            color: #f5eaf0;
+            text-decoration: none;
+            margin: 12px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ff80ab;
+        }
+
+        .hero {
+            background: linear-gradient(to right, #24121f, #100d12, #291522);
+            text-align: center;
+            padding: 65px 20px;
+            border-bottom: 1px solid #49303e;
+        }
+
+        .hero h1 {
+            color: #ff80ab;
+            font-size: 43px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            color: #e7cbd9;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .small-title {
+            color: #ffb6cf;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 35px 12%;
+            line-height: 1.8;
+            color: #ded4dc;
+        }
+
+        .intro h2 {
+            color: #ff80ab;
+            font-size: 28px;
+        }
+
+        /* Voices of Change heading */
+
+        .voices-section {
+            padding: 20px 0;
+        }
+
+        .voices-heading {
+            text-align: center;
+            padding: 45px 12%;
+            margin-bottom: 20px;
+        }
+
+        .voices-heading h2 {
+            color: #ff80ab;
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        .voices-heading p:not(.small-title) {
+            color: #ded4dc;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Women's profile cards */
+
+        .person {
+            background-color: rgba(25, 14, 24, 0.93);
+            border: 1px solid #70405a;
+            border-radius: 12px;
+            margin: 30px auto;
+            padding: 22px;
+            width: 85%;
+            overflow: auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .person img {
+            width: 240px;
+            height: auto;
+            max-height: 300px;
+            float: left;
+            margin-right: 25px;
+            margin-bottom: 10px;
+            border: 2px solid #ff80ab;
+            padding: 5px;
+            background-color: #100d12;
+        }
+
+        .details {
+            overflow: auto;
+        }
+
+        .details h2 {
+            color: #ff80ab;
+            font-size: 27px;
+            margin-top: 5px;
+        }
+
+        .details h3 {
+            color: #e8b5ce;
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .details p {
+            color: #e3d9e1;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .quote {
+            color: #ffb6cf;
+            font-style: italic;
+            border-left: 3px solid #ff80ab;
+            padding-left: 15px;
+            margin-top: 20px;
+        }
+
+        /* Read More button */
+
+        .read-more {
+            margin-top: 18px;
+        }
+
+        .read-more summary {
+            display: inline-block;
+            color: #ff80ab;
+            border: 1px solid #ff80ab;
+            padding: 9px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .read-more summary:hover {
+            background-color: #ff80ab;
+            color: #190e18;
+        }
+
+        .read-more p {
+            color: #ded4dc;
+            line-height: 1.8;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(255, 128, 171, 0.08);
+            border-left: 3px solid #ff80ab;
+            border-radius: 5px;
+        }
+
+        /* Closing message */
+
+        .message {
+            background-color: #f9eaf1;
+            color: #251521;
+            text-align: center;
+            padding: 40px 15%;
+            margin-top: 45px;
+        }
+
+        .message h2 {
+            color: #9e3767;
+            font-size: 28px;
+        }
+
+        .message p {
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        footer {
+            background-color: #09080a;
+            color: #d9cbd4;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        /* Mobile screen */
+
+        @media screen and (max-width: 600px) {
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .person {
+                width: 80%;
+            }
+
+            .person img {
+                float: none;
+                display: block;
+                width: 100%;
+                max-width: 240px;
+                margin: 0 auto 20px auto;
+            }
+
+            .details h2 {
+                font-size: 23px;
+            }
+
+            .voices-heading {
+                padding: 30px 7%;
+            }
+
+            .voices-heading h2 {
+                font-size: 29px;
+            }
+
+            .message {
+                padding: 35px 8%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+        <a href="history.html">History</a>
+        <a href="#voices">Voices of Change</a>
+        <a href="rights.html">Rights</a>
+        <a href="take-action.html">Take Action</a>
+        <a href="about.html">About</a>
+        <a href="safety.html">Safety</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <div class="hero">
+
+        <p class="small-title">
+            HER COURAGE. HER STORY. HER LEGACY.
+        </p>
+
+        <h1>Women Who Changed the World</h1>
+
+        <p>
+            Celebrating the women who challenged limits, broke barriers
+            <br>
+            and helped create a more equal world.
+        </p>
+
+    </div>
+
+    <!-- Introduction -->
+
+    <div class="intro">
+
+        <h2>Her Story Is History</h2>
+
+        <p>
+            Throughout history, women have challenged unfair traditions,
+            fought for equal rights, advanced science, inspired generations
+            and changed the way the world thinks. Their achievements remind
+            us that courage and determination can create lasting change.
+        </p>
+
+    </div>
+
+    <!-- Voices of Change -->
+
+    <section class="voices-section" id="voices">
+
+        <div class="voices-heading">
+
+            <p class="small-title">
+                INSPIRATION THROUGH GENERATIONS
+            </p>
+
+            <h2>Voices of Change</h2>
+
+            <p>
+                Meet the remarkable women whose courage, knowledge,
+                leadership and determination have inspired generations.
+                Their stories continue to encourage people to create
+                a more equal world.
+            </p>
+
+        </div>
+
+        <!-- Savitribai Phule -->
+
+        <div class="person">
+
+            <img src="images/savitribai.jpg" alt="Savitribai Phule">
+
+            <div class="details">
+
+                <h3>EDUCATION AND SOCIAL REFORM</h3>
+
+                <h2>Savitribai Phule</h2>
+
+                <p>
+                    Savitribai Phule was a pioneering Indian educator and social
+                    reformer. Along with Jyotirao Phule, she worked to make
+                    education accessible to girls at a time when many were
+                    denied the opportunity to study. Her work helped challenge
+                    social discrimination and expand educational opportunities.
+                </p>
+
+                <p class="quote">
+                    Her legacy reminds us that education can be a powerful
+                    beginning for equality.
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Savitribai Phule began teaching girls in Pune in 1848.
+                        She faced strong opposition but continued working for
+                        women's education and social equality. She also worked
+                        for the welfare of widows and people facing
+                        discrimination. Today, she is remembered as one of
+                        India's pioneering women educators.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Kalpana Chawla -->
+
+        <div class="person">
+
+            <img src="images/kalpana.jpg" alt="Kalpana Chawla">
+
+            <div class="details">
+
+                <h3>SCIENCE AND SPACE EXPLORATION</h3>
+
+                <h2>Kalpana Chawla</h2>
+
+                <p>
+                    Kalpana Chawla was an Indian-born astronaut who became the
+                    first woman of Indian origin to travel to space. Her journey
+                    inspired students around the world to explore science,
+                    engineering and space, regardless of their background.
+                </p>
+
+                <p class="quote">
+                    Her journey continues to inspire people to dream beyond
+                    boundaries.
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Kalpana Chawla was born in Karnal, India. She later
+                        moved to the United States and became an astronaut.
+                        She first travelled to space in 1997 aboard Space
+                        Shuttle Columbia. Her achievements continue to
+                        inspire students interested in science, technology
+                        and space exploration.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Rani Lakshmibai -->
+
+        <div class="person">
+
+            <img src="images/rani.jpg" alt="Rani Lakshmibai">
+
+            <div class="details">
+
+                <h3>COURAGE AND FREEDOM</h3>
+
+                <h2>Rani Lakshmibai</h2>
+
+                <p>
+                    Rani Lakshmibai, the Queen of Jhansi, became a prominent
+                    figure in the Indian Rebellion of 1857. Remembered for her
+                    courage and leadership, she remains an important symbol
+                    of resistance against British rule in India.
+                </p>
+
+                <p class="quote">
+                    Her story represents courage, leadership and determination.
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Rani Lakshmibai became the Queen of Jhansi in 1853.
+                        During the Indian Rebellion of 1857, she became known
+                        for her leadership and resistance against British rule.
+                        Her determination made her an important figure in
+                        India's struggle against colonial rule. Her legacy
+                        continues to inspire generations.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Malala Yousafzai -->
+
+        <div class="person">
+
+            <img src="images/malala.jpg" alt="Malala Yousafzai">
+
+            <div class="details">
+
+                <h3>GIRLS' EDUCATION AND EQUALITY</h3>
+
+                <h2>Malala Yousafzai</h2>
+
+                <p>
+                    Malala Yousafzai is a Pakistani education activist who
+                    advocates for every girl's right to learn. She became the
+                    youngest Nobel Peace Prize laureate in 2014 and continues
+                    to speak about the importance of education and equality.
+                </p>
+
+                <p class="quote">
+                    "One child, one teacher, one book, one pen can change the world."
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Malala became an international voice for girls'
+                        education. In 2014, she received the Nobel Peace Prize
+                        alongside Kailash Satyarthi. Through the Malala Fund,
+                        she continues to support education for girls
+                        worldwide and encourages communities to make
+                        education accessible to everyone.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Rosa Parks -->
+
+        <div class="person">
+
+            <img src="images/rosa.jpg" alt="Rosa Parks">
+
+            <div class="details">
+
+                <h3>CIVIL RIGHTS AND JUSTICE</h3>
+
+                <h2>Rosa Parks</h2>
+
+                <p>
+                    Rosa Parks was an American civil rights activist whose
+                    refusal to give up her bus seat to a white passenger in
+                    segregated Alabama in 1955 helped spark the Montgomery
+                    Bus Boycott. Her actions became an important moment in
+                    the movement against racial segregation.
+                </p>
+
+                <p class="quote">
+                    Her legacy shows how one person's stand can help inspire
+                    a wider movement for justice.
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Rosa Parks' action in 1955 became a major moment in
+                        the American Civil Rights Movement. Her courage
+                        helped encourage people to challenge racial
+                        segregation and demand equal treatment under the law.
+                        She continued to work for justice and equality
+                        throughout her life.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Marie Curie -->
+
+        <div class="person">
+
+            <img src="images/marie.jpg" alt="Marie Curie">
+
+            <div class="details">
+
+                <h3>SCIENCE AND DISCOVERY</h3>
+
+                <h2>Marie Curie</h2>
+
+                <p>
+                    Marie Curie was a pioneering physicist and chemist whose
+                    research on radioactivity transformed scientific knowledge.
+                    She was the first woman to win a Nobel Prize and remains
+                    the only person to win Nobel Prizes in two different
+                    scientific fields: Physics and Chemistry.
+                </p>
+
+                <p class="quote">
+                    Her achievements opened doors for generations of scientists.
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Marie Curie conducted groundbreaking research on
+                        radioactivity. She discovered the elements polonium
+                        and radium with Pierre Curie. She received the Nobel
+                        Prize in Physics in 1903 and the Nobel Prize in
+                        Chemistry in 1911. Her work continues to influence
+                        science and medicine.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- Emma Watson -->
+
+        <div class="person">
+
+            <img src="images/emma.jpg" alt="Emma Watson">
+
+            <div class="details">
+
+                <h3>GENDER EQUALITY AND ADVOCACY</h3>
+
+                <h2>Emma Watson</h2>
+
+                <p>
+                    Emma Watson is an actor and activist who has spoken publicly
+                    about gender equality. As a UN Women Goodwill Ambassador,
+                    she helped launch the HeForShe campaign, encouraging people
+                    of all genders to support equal rights and opportunities.
+                </p>
+
+                <p class="quote">
+                    Equality becomes stronger when everyone takes responsibility.
+                </p>
+
+                <details class="read-more">
+                    <summary>Read More</summary>
+
+                    <p>
+                        Emma Watson became a UN Women Goodwill Ambassador
+                        in 2014. She introduced the HeForShe campaign,
+                        encouraging men and boys to participate in the
+                        movement for gender equality. Her advocacy focuses
+                        on equal opportunities, education and shared
+                        responsibility for creating a fairer society.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Closing Message -->
+
+    <div class="message">
+
+        <h2>The Future Is Also Her Story</h2>
+
+        <p>
+            These women came from different countries, backgrounds and
+            generations, but their work shares one powerful message:
+            everyone deserves the chance to learn, lead, create and succeed.
+        </p>
+
+        <p>
+            <b>
+                Remember the past. Recognise the present. Shape a fairer future.
+            </b>
+        </p>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>SHEvolution</p>
+
+        <p>Equality. Dignity. Opportunity.</p>
+
+    </footer>
+
+</body>
+</html>

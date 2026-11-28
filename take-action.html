@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Action | SHEvolution</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .community {
+            padding: 60px 8%;
+        }
+
+        .community-box {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 30px;
+            background: linear-gradient(145deg, #211721, #120e13);
+            border: 1px solid #493242;
+        }
+
+        .community-box h2 {
+            color: var(--pink);
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .community-box > p {
+            color: var(--grey);
+            margin-bottom: 20px;
+        }
+
+        .member-counter {
+            text-align: center;
+            padding: 25px;
+            margin: 25px 0;
+            background: #100c11;
+            border: 1px solid #765367;
+        }
+
+        .member-counter strong {
+            display: block;
+            color: var(--pink);
+            font-size: 48px;
+            font-family: "Playfair Display", Georgia, serif;
+        }
+
+        .member-counter span {
+            color: var(--grey);
+        }
+
+        .community-form label {
+            display: block;
+            color: var(--white);
+            margin: 15px 0 8px;
+        }
+
+        .community-form input:not([type="checkbox"]),
+        .community-form select,
+        .community-form textarea {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            background: #0c090d;
+            border: 1px solid #493242;
+            color: white;
+            font-family: "DM Sans", Arial, sans-serif;
+        }
+
+        .community-form input:focus,
+        .community-form select:focus,
+        .community-form textarea:focus {
+            outline: 1px solid var(--pink);
+        }
+
+        .community-form input[type="checkbox"] {
+            accent-color: var(--pink);
+            margin-right: 8px;
+        }
+
+        .community-form button {
+            display: inline-block;
+            background: var(--pink);
+            color: #21101a;
+            padding: 13px 22px;
+            border: 1px solid var(--pink);
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .community-form button:hover {
+            background: var(--bright-pink);
+            transform: translateY(-3px);
+        }
+
+        .notice {
+            color: var(--grey);
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .notice strong {
+            color: var(--pink);
+        }
+
+        .message {
+            color: var(--pink);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .comment-card {
+            padding: 20px;
+            margin: 15px 0;
+            background: #100c11;
+            border: 1px solid #493242;
+        }
+
+        .comment-card h3 {
+            color: var(--pink);
+            margin-bottom: 5px;
+        }
+
+        .comment-card small {
+            color: #d9a0bd;
+        }
+
+        .comment-card p {
+            color: var(--grey);
+            margin-top: 10px;
+        }
+
+        .empty-message {
+            color: var(--grey);
+            padding: 15px 0;
+        }
+
+        @media (max-width: 600px) {
+            .community {
+                padding: 45px 6%;
+            }
+
+            .community-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">SHE<span>volution</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="history.html">History</a>
+            <a href="rights.html">Rights</a>
+            <a href="take-action.html">Take Action</a>
+            <a href="about.html">About</a>
+            <a href="safety.html">Safety</a>
+            <a href="careers.html">Careers</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <p class="tagline">BE THE CHANGE</p>
+        <h1>Small Actions. <span>Real Impact.</span></h1>
+        <p>
+            Every voice matters. Every action counts.
+            Join us in creating a world built on equality,
+            respect and opportunities for everyone.
+        </p>
+    </section>
+
+    <!-- Action Cards -->
+    <section class="community">
+        <div class="cards">
+
+            <article class="card">
+                <h3>Listen</h3>
+                <p>
+                    Listen to people's experiences and understand
+                    the challenges faced by women and girls.
+                </p>
+                <a href="#community-discussion">Share your thoughts</a>
+            </article>
+
+            <article class="card">
+                <h3>Learn</h3>
+                <p>
+                    Learn about equality, education, rights and
+                    the importance of creating safe communities.
+                </p>
+                <a href="rights.html">Explore your rights</a>
+            </article>
+
+            <article class="card">
+                <h3>Speak Up</h3>
+                <p>
+                    Use your voice to encourage fairness,
+                    respect and positive change.
+                </p>
+                <a href="#join-section">Join the movement</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section class="community" id="join-section">
+
+        <div class="community-box">
+
+            <p class="tagline">TOGETHER WE GROW</p>
+            <h2>Join the SHEvolution Movement</h2>
+
+            <p>
+                Become part of a community that believes in
+                equality, empowerment and positive change.
+            </p>
+
+            <!-- Automatic Member Count -->
+            <div class="member-counter">
+                <strong id="member-count">Loading...</strong>
+                <span>People have joined the SHEvolution movement</span>
+            </div>
+
+            <p class="notice">
+                This number shows the total registrations stored
+                in the SHEvolution membership spreadsheet.
+            </p>
+
+            <!-- Membership Form -->
+            <form
+                id="join-form"
+                class="community-form"
+                method="POST"
+                target="gas-frame"
+                action="YOUR_GOOGLE_WEB_APP_URL"
+            >
+
+                <label for="member-name">Your Name</label>
+                <input
+                    type="text"
+                    id="member-name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="member-email">Email Address</label>
+                <input
+                    type="email"
+                    id="member-email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="member-interest">Your Area of Interest</label>
+                <select id="member-interest" name="interest" required>
+                    <option value="">Choose your interest</option>
+                    <option value="Education">Education</option>
+                    <option value="Gender Equality">Gender Equality</option>
+                    <option value="Women's Rights">Women's Rights</option>
+                    <option value="Safety">Safety</option>
+                </select>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="consent"
+                        value="yes"
+                        required
+                    >
+                    I agree to have my details stored privately
+                    for SHEvolution membership.
+                </label>
+
+                <button type="submit">Join the Movement</button>
+
+            </form>
+
+            <iframe
+                name="gas-frame"
+                id="gas-frame"
+                title="Membership submission"
+                hidden
+            ></iframe>
+
+            <p id="join-message" class="message" aria-live="polite"></p>
+
+            <p class="notice">
+                <strong>Privacy:</strong> Your email address is
+                stored in the membership spreadsheet and is not
+                displayed in the public discussion.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Community Discussion -->
+    <section class="community" id="community-discussion">
+
+        <div class="community-box">
+
+            <p class="tagline">YOUR VOICE MATTERS</p>
+            <h2>Community Discussion</h2>
+
+            <p>
+                Share your thoughts about equality, empowerment
+                and the changes you wish to see.
+            </p>
+
+            <form id="comment-form" class="community-form">
+
+                <label for="comment-name">Your Name</label>
+                <input
+                    type="text"
+                    id="comment-name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="comment-topic">Choose a Topic</label>
+                <select id="comment-topic">
+                    <option value="Education">Education</option>
+                    <option value="Equality">Gender Equality</option>
+                    <option value="Safety">Safety</option>
+                    <option value="Empowerment">Empowerment</option>
+                </select>
+
+                <label for="comment-text">Your Opinion</label>
+                <textarea
+                    id="comment-text"
+                    rows="5"
+                    placeholder="Share your thoughts..."
+                    required
+                ></textarea>
+
+                <button type="submit">Share Your Opinion</button>
+
+            </form>
+
+            <p id="comment-message" class="message"></p>
+
+            <h2>Shared Opinions</h2>
+            <div id="comments-list"></div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>SHE<span>volution</span></h2>
+        <p>Her Voice. Her Power. Her Evolution.</p>
+        <p>Building a world of equality, respect and opportunity.</p>
+        <p>© 2026 SHEvolution. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="take-action.js"></script>
+
+</body>
+</html>

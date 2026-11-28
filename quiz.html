@@ -1,0 +1,1325 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SHEvolution | Men as Allies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #100d12;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            background: #09080a;
+            padding: 20px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff80ab;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 430px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 70px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(16,13,18,0.65),
+                    rgba(16,13,18,0.88)
+                ),
+                url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            color: #ff80ab;
+            font-size: 48px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            color: #f0dce6;
+            line-height: 1.9;
+            max-width: 700px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #ff80ab;
+            color: #190e16;
+            padding: 14px 28px;
+            margin-top: 20px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .hero a:hover {
+            background: white;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 55px auto;
+        }
+
+        .section-title {
+            color: #ff80ab;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #d9cbd4;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        /* IMAGE CARDS */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 23px;
+        }
+
+        .image-card {
+            background: #211921;
+            border: 1px solid #694258;
+            border-radius: 13px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-7px);
+            border-color: #ff80ab;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-card-content {
+            padding: 22px;
+            line-height: 1.8;
+            color: #e8dce4;
+        }
+
+        .image-card-content h3 {
+            color: #ff9cbd;
+            margin-top: 5px;
+        }
+
+        .image-label {
+            color: #ffb5ce;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* FEATURE IMAGE */
+
+        .feature-image {
+            position: relative;
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.75;
+        }
+
+        .feature-text {
+            position: absolute;
+            bottom: 25px;
+            left: 30px;
+            right: 20px;
+        }
+
+        .feature-text h2 {
+            color: #ffb5ce;
+            font-size: 28px;
+        }
+
+        /* MYTH CARDS */
+
+        .myth-card {
+            background: #211921;
+            border: 1px solid #694258;
+            padding: 23px;
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        .myth-card h3 {
+            color: #ffb5ce;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .pink-button,
+        .main-button {
+            background: #ff80ab;
+            color: #190e16;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin-top: 12px;
+        }
+
+        .pink-button:hover,
+        .main-button:hover {
+            background: white;
+        }
+
+        .myth-answer,
+        .scenario-answer {
+            display: none;
+            background: #392739;
+            color: #f2dce7;
+            padding: 16px;
+            margin-top: 15px;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        /* SCENARIOS */
+
+        .scenario {
+            background: #211921;
+            border-left: 4px solid #ff80ab;
+            padding: 23px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .scenario h3 {
+            color: #ff9cbd;
+            margin-top: 0;
+        }
+
+        /* ALLY ACTIONS */
+
+        .action-list {
+            background: #211921;
+            border: 1px solid #694258;
+            padding: 25px;
+            border-radius: 12px;
+            line-height: 2;
+        }
+
+        .action-list li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            color: #ffb5ce;
+            font-weight: bold;
+        }
+
+        /* QUIZ */
+
+        .quiz-box {
+            background: #211921;
+            border: 1px solid #694258;
+            padding: 28px;
+            border-radius: 13px;
+        }
+
+        .quiz-box h3 {
+            color: #ff9cbd;
+        }
+
+        #progress {
+            color: #ffb5ce;
+        }
+
+        .quiz-option {
+            display: block;
+            background: #302530;
+            border: 1px solid #493747;
+            padding: 15px;
+            margin: 13px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            line-height: 1.6;
+        }
+
+        .quiz-option:hover {
+            background: #493043;
+        }
+
+        .quiz-option input {
+            margin-right: 10px;
+        }
+
+        .quiz-feedback {
+            display: none;
+            background: #f9eaf1;
+            color: #251521;
+            padding: 17px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .main-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #quiz-result {
+            display: none;
+            background: #392739;
+            padding: 23px;
+            margin-top: 20px;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        /* COMMITMENT */
+
+        .commitment {
+            background: #211921;
+            border: 1px solid #694258;
+            padding: 25px;
+            border-radius: 12px;
+            line-height: 2;
+        }
+
+        .commitment label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .commitment input {
+            margin-right: 10px;
+        }
+
+        #commitment-result {
+            display: none;
+            background: #f9eaf1;
+            color: #251521;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        /* HELPLINES */
+
+        .helpline {
+            background: #f9eaf1;
+            color: #251521;
+            padding: 28px;
+            margin-top: 55px;
+            border-radius: 12px;
+            line-height: 1.9;
+        }
+
+        .helpline h2 {
+            color: #9e3767;
+        }
+
+        footer {
+            background: #09080a;
+            color: #d9cbd4;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            line-height: 1.8;
+        }
+
+        /* MOBILE */
+
+        @media screen and (max-width: 700px) {
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-card img {
+                height: 200px;
+            }
+
+            .feature-image img {
+                height: 260px;
+            }
+
+            .feature-text h2 {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="history.html">History</a>
+        <a href="rights.html">Rights</a>
+        <a href="take-action.html">Take Action</a>
+        <a href="about.html">About</a>
+        <a href="safety.html">Safety</a>
+        <a href="quiz.html">MEN AS ALLIES</a>
+        <a href="contact.html">HER WORLD</a>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>MEN AS ALLIES</h1>
+
+        <p>
+            Equality is not just a women's issue.
+            It is a shared responsibility.
+            Learn how everyday actions, respect and understanding
+            can help create a fairer world for everyone.
+        </p>
+
+        <a href="#learn">Start Learning</a>
+
+    </div>
+
+
+    <div class="container">
+
+        <!-- SECTION 1 -->
+
+        <section id="learn">
+
+            <h2 class="section-title">
+                01. Understanding Gender Equality
+            </h2>
+
+            <p class="intro">
+                Gender equality means that everyone deserves equal rights,
+                opportunities, respect and freedom, regardless of gender.
+                It does not mean everyone must be the same.
+                It means nobody should be limited by gender-based expectations.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="image-card">
+
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85"
+                         alt="Friends supporting each other">
+
+                    <div class="image-card-content">
+                        <span class="image-label">01 / EQUALITY</span>
+                        <h3>What is Equality?</h3>
+                        Everyone should have fair access to education,
+                        employment, leadership and opportunities.
+                    </div>
+
+                </div>
+
+                <div class="image-card">
+
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=85"
+                         alt="People working together">
+
+                    <div class="image-card-content">
+                        <span class="image-label">02 / AWARENESS</span>
+                        <h3>Break Stereotypes</h3>
+                        A person's interests and abilities should never
+                        be judged by gender-based assumptions.
+                    </div>
+
+                </div>
+
+                <div class="image-card">
+
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=85"
+                         alt="Colleagues collaborating">
+
+                    <div class="image-card-content">
+                        <span class="image-label">03 / RESPECT</span>
+                        <h3>What is Respect?</h3>
+                        Listen to others, accept their boundaries
+                        and treat their opinions as valuable.
+                    </div>
+
+                </div>
+
+                <div class="image-card">
+
+                    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=85"
+                         alt="People sharing a conversation">
+
+                    <div class="image-card-content">
+                        <span class="image-label">04 / ALLYSHIP</span>
+                        <h3>Why Should Men Participate?</h3>
+                        Men can help create respectful classrooms,
+                        workplaces, families and communities.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURE IMAGE -->
+
+        <section style="margin-top:55px;">
+
+            <h2 class="section-title">
+                Equality Starts With Us
+            </h2>
+
+            <p class="intro">
+                A fairer world is built through everyday choices,
+                shared responsibilities and mutual respect.
+            </p>
+
+            <div class="feature-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=85"
+                    alt="A diverse team working together">
+
+                <div class="feature-text">
+                    <h2>Different Voices. One Equal World.</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2 -->
+
+        <section style="margin-top:60px;">
+
+            <h2 class="section-title">02. Myth vs Fact</h2>
+
+            <p class="intro">
+                Explore common statements about gender.
+                Click each button to understand the facts.
+            </p>
+
+            <div class="card-grid">
+
+                <div class="myth-card">
+                    <h3>Myth: Household work is only women's responsibility.</h3>
+
+                    <button class="pink-button" onclick="showMyth(1)">
+                        Reveal the Fact
+                    </button>
+
+                    <div class="myth-answer" id="myth1">
+                        <b>Fact:</b> Cooking, cleaning and caregiving
+                        are life responsibilities. Family members
+                        should share them fairly.
+                    </div>
+                </div>
+
+                <div class="myth-card">
+                    <h3>Myth: Certain careers are meant only for men.</h3>
+
+                    <button class="pink-button" onclick="showMyth(2)">
+                        Reveal the Fact
+                    </button>
+
+                    <div class="myth-answer" id="myth2">
+                        <b>Fact:</b> Career choices should depend on
+                        a person's interests, skills and goals,
+                        not their gender.
+                    </div>
+                </div>
+
+                <div class="myth-card">
+                    <h3>Myth: Respecting boundaries is unnecessary between friends.</h3>
+
+                    <button class="pink-button" onclick="showMyth(3)">
+                        Reveal the Fact
+                    </button>
+
+                    <div class="myth-answer" id="myth3">
+                        <b>Fact:</b> Everyone has personal boundaries.
+                        Friendship does not remove the need for consent
+                        and respect.
+                    </div>
+                </div>
+
+                <div class="myth-card">
+                    <h3>Myth: Gender equality benefits only women.</h3>
+
+                    <button class="pink-button" onclick="showMyth(4)">
+                        Reveal the Fact
+                    </button>
+
+                    <div class="myth-answer" id="myth4">
+                        <b>Fact:</b> Equality benefits everyone by
+                        creating fairer opportunities, healthier
+                        relationships and more respectful communities.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3 -->
+
+        <section style="margin-top:60px;">
+
+            <h2 class="section-title">03. Real-Life Situations</h2>
+
+            <p class="intro">
+                Understanding equality becomes meaningful when
+                we apply it to everyday life. Explore these situations
+                and think about how you would respond.
+            </p>
+
+            <div class="scenario">
+
+                <h3>Situation 1: In the Classroom</h3>
+
+                A group project is being organised.
+                One student says that boys should handle the technical
+                work while girls should prepare the presentation.
+
+                <br>
+
+                <button class="pink-button" onclick="showScenario(1)">
+                    What is a better approach?
+                </button>
+
+                <div class="scenario-answer" id="scenario1">
+                    <b>Think beyond stereotypes.</b>
+                    Assign tasks according to each student's interests,
+                    skills and willingness. Everyone should get the
+                    opportunity to learn and contribute.
+                </div>
+
+            </div>
+
+            <div class="scenario">
+
+                <h3>Situation 2: Among Friends</h3>
+
+                Your friends make jokes about a girl who wants to
+                pursue a career traditionally associated with men.
+
+                <br>
+
+                <button class="pink-button" onclick="showScenario(2)">
+                    What can you do?
+                </button>
+
+                <div class="scenario-answer" id="scenario2">
+                    <b>Challenge the stereotype respectfully.</b>
+                    Explain that career choices are not determined
+                    by gender. Avoid joining in jokes that discourage
+                    someone's ambitions.
+                </div>
+
+            </div>
+
+            <div class="scenario">
+
+                <h3>Situation 3: At Home</h3>
+
+                Only the daughter is expected to help with cooking
+                and cleaning while other family members relax.
+
+                <br>
+
+                <button class="pink-button" onclick="showScenario(3)">
+                    What would be fair?
+                </button>
+
+                <div class="scenario-answer" id="scenario3">
+                    <b>Share responsibilities.</b>
+                    Household work should be distributed fairly
+                    among family members rather than assigned
+                    according to gender.
+                </div>
+
+            </div>
+
+            <div class="scenario">
+
+                <h3>Situation 4: Online</h3>
+
+                You notice someone posting disrespectful comments
+                about a woman in a group chat.
+
+                <br>
+
+                <button class="pink-button" onclick="showScenario(4)">
+                    How can you respond?
+                </button>
+
+                <div class="scenario-answer" id="scenario4">
+                    <b>Do not encourage the behaviour.</b>
+                    Avoid sharing or supporting the comments.
+                    Respond respectfully if safe, support the affected
+                    person and report harmful content when appropriate.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 4 -->
+
+        <section style="margin-top:60px;">
+
+            <h2 class="section-title">04. How to Become an Ally</h2>
+
+            <p class="intro">
+                Being an ally is not about saying the right things once.
+                It is about practising fairness and respect consistently.
+            </p>
+
+            <div class="action-list">
+
+                <ul>
+
+                    <li>
+                        <span class="highlight">Listen:</span>
+                        Take women's experiences and opinions seriously.
+                    </li>
+
+                    <li>
+                        <span class="highlight">Respect boundaries:</span>
+                        Accept personal decisions and consent.
+                    </li>
+
+                    <li>
+                        <span class="highlight">Share responsibilities:</span>
+                        Participate fairly in household and group work.
+                    </li>
+
+                    <li>
+                        <span class="highlight">Challenge stereotypes:</span>
+                        Question unfair assumptions about gender.
+                    </li>
+
+                    <li>
+                        <span class="highlight">Support opportunities:</span>
+                        Encourage equal participation in education,
+                        careers and leadership.
+                    </li>
+
+                    <li>
+                        <span class="highlight">Be responsible online:</span>
+                        Do not spread humiliating content or
+                        disrespectful messages.
+                    </li>
+
+                    <li>
+                        <span class="highlight">Keep learning:</span>
+                        Be open to feedback and improve your understanding.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 5: QUIZ -->
+
+        <section style="margin-top:60px;" id="challenge">
+
+            <h2 class="section-title">
+                05. The Ally Learning Challenge
+            </h2>
+
+            <p class="intro">
+                Test what you have learned.
+                Answer all eight questions and receive explanations
+                along with your final score.
+            </p>
+
+            <div class="quiz-box">
+
+                <p id="progress">Question 1 of 8</p>
+
+                <h3 id="question"></h3>
+
+                <div id="options"></div>
+
+                <div class="quiz-feedback" id="feedback"></div>
+
+                <button class="main-button" id="next-button"
+                    onclick="nextQuestion()" disabled>
+                    Next Question
+                </button>
+
+                <div id="quiz-result">
+
+                    <h2>Your Learning Result</h2>
+
+                    <h3 id="score"></h3>
+
+                    <p id="result-message"></p>
+
+                    <button class="main-button" onclick="restartQuiz()">
+                        Try Again
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 6: COMMITMENT -->
+
+        <section style="margin-top:60px;">
+
+            <h2 class="section-title">
+                06. My Equality Commitment
+            </h2>
+
+            <p class="intro">
+                Change begins with small actions.
+                Select the commitments you would like to practise
+                in your everyday life.
+            </p>
+
+            <div class="commitment">
+
+                <label>
+                    <input type="checkbox" class="promise"
+                        value="I will respect everyone's boundaries.">
+                    I will respect everyone's boundaries.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="promise"
+                        value="I will challenge unfair gender stereotypes.">
+                    I will challenge unfair gender stereotypes.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="promise"
+                        value="I will share responsibilities fairly.">
+                    I will share responsibilities fairly.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="promise"
+                        value="I will listen to different experiences and opinions.">
+                    I will listen to different experiences and opinions.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="promise"
+                        value="I will support equal opportunities for everyone.">
+                    I will support equal opportunities for everyone.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="promise"
+                        value="I will act respectfully online and offline.">
+                    I will act respectfully online and offline.
+                </label>
+
+                <button class="main-button" onclick="makeCommitment()">
+                    Create My Commitment
+                </button>
+
+                <div id="commitment-result"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HELPLINES -->
+
+        <div class="helpline">
+
+            <h2>Important Helpline Numbers in India</h2>
+
+            <p>
+                <b>112 — Emergency Response:</b>
+                For immediate police, fire or medical emergencies.
+            </p>
+
+            <p>
+                <b>181 — Women's Helpline:</b>
+                Women's support where the service is available.
+            </p>
+
+            <p>
+                <b>1098 — Child Helpline:</b>
+                Care and protection support for children.
+            </p>
+
+            <p>
+                <b>1930 — Cyber Financial Fraud:</b>
+                For reporting cyber-related financial fraud.
+            </p>
+
+            <p>
+                Service availability can vary by location.
+                In an immediate emergency, call 112.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>SHEvolution | Equality. Dignity. Opportunity.</p>
+
+        <p>
+            Together, we can build a world where everyone
+            is heard, respected and valued.
+        </p>
+
+        <p>Her Voice. Her Power. Her Evolution.</p>
+
+    </footer>
+
+
+    <script>
+
+        // MYTH VS FACT
+
+        function showMyth(number) {
+
+            let answer = document.getElementById("myth" + number);
+
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+            } else {
+                answer.style.display = "block";
+            }
+
+        }
+
+
+        // REAL-LIFE SITUATIONS
+
+        function showScenario(number) {
+
+            let answer = document.getElementById("scenario" + number);
+
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+            } else {
+                answer.style.display = "block";
+            }
+
+        }
+
+
+        // QUIZ QUESTIONS
+
+        const questions = [
+
+            {
+                question: "1. What does gender equality mean?",
+
+                options: [
+                    "Everyone must have the same interests.",
+                    "Everyone deserves equal rights and opportunities.",
+                    "Only women should receive opportunities.",
+                    "Everyone must choose the same career."
+                ],
+
+                correct: 1,
+
+                explanation: "Gender equality means everyone deserves fair rights, respect and opportunities, regardless of gender."
+            },
+
+            {
+                question: "2. A class project needs a technical leader. How should the team choose?",
+
+                options: [
+                    "Choose a boy automatically.",
+                    "Choose a girl automatically.",
+                    "Choose based on skills, interest and willingness.",
+                    "Avoid giving girls technical tasks."
+                ],
+
+                correct: 2,
+
+                explanation: "Leadership should be based on a person's abilities and willingness, not gender."
+            },
+
+            {
+                question: "3. What should you do when someone says no to unwanted physical contact?",
+
+                options: [
+                    "Respect their decision.",
+                    "Keep asking until they agree.",
+                    "Ignore their decision if they are friends.",
+                    "Make fun of their choice."
+                ],
+
+                correct: 0,
+
+                explanation: "Everyone has personal boundaries. A person's decision must be respected."
+            },
+
+            {
+                question: "4. Who should share household responsibilities?",
+
+                options: [
+                    "Only women.",
+                    "Only the eldest daughter.",
+                    "Only parents.",
+                    "Family members should share them fairly."
+                ],
+
+                correct: 3,
+
+                explanation: "Household responsibilities belong to everyone in the family and should be shared fairly."
+            },
+
+            {
+                question: "5. What is a gender stereotype?",
+
+                options: [
+                    "A person's individual interest.",
+                    "An assumption about someone based on gender.",
+                    "A personal career goal.",
+                    "An equal opportunity."
+                ],
+
+                correct: 1,
+
+                explanation: "A gender stereotype is a generalised belief about what people should do or be based on their gender."
+            },
+
+            {
+                question: "6. You see someone being mocked because of their career choice. What is a helpful response?",
+
+                options: [
+                    "Join the jokes.",
+                    "Ignore every situation.",
+                    "Respect their choice and challenge the stereotype.",
+                    "Tell them to change their career."
+                ],
+
+                correct: 2,
+
+                explanation: "Career choices should be based on interests and abilities. Respectful support can help challenge stereotypes."
+            },
+
+            {
+                question: "7. What is a responsible way to support someone facing online harassment?",
+
+                options: [
+                    "Forward the content to more people.",
+                    "Make jokes about the situation.",
+                    "Share their private details publicly.",
+                    "Support them, protect their privacy and report harmful content."
+                ],
+
+                correct: 3,
+
+                explanation: "Protecting privacy, offering support and reporting harmful content are responsible actions."
+            },
+
+            {
+                question: "8. Which action shows that someone is an ally?",
+
+                options: [
+                    "Listening, respecting and supporting equal opportunities.",
+                    "Making decisions for others.",
+                    "Ignoring unfair treatment.",
+                    "Believing stereotypes without question."
+                ],
+
+                correct: 0,
+
+                explanation: "An ally practises respect, listens to others and supports fairness through everyday actions."
+            }
+
+        ];
+
+
+        let currentQuestion = 0;
+        let totalScore = 0;
+        let answered = false;
+
+
+        function loadQuestion() {
+
+            answered = false;
+
+            document.getElementById("progress").innerText =
+                "Question " + (currentQuestion + 1) +
+                " of " + questions.length;
+
+            document.getElementById("question").innerText =
+                questions[currentQuestion].question;
+
+            document.getElementById("feedback").style.display = "none";
+
+            document.getElementById("next-button").disabled = true;
+
+            let optionArea = document.getElementById("options");
+
+            optionArea.innerHTML = "";
+
+            questions[currentQuestion].options.forEach(function(option, index) {
+
+                let label = document.createElement("label");
+
+                label.className = "quiz-option";
+
+                let radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = "answer";
+                radio.value = index;
+
+                radio.addEventListener("change", function() {
+                    checkAnswer(index);
+                });
+
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(option));
+
+                optionArea.appendChild(label);
+
+            });
+
+        }
+
+
+        function checkAnswer(selected) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            let question = questions[currentQuestion];
+
+            let feedback = document.getElementById("feedback");
+
+            if (selected === question.correct) {
+
+                totalScore++;
+
+                feedback.innerHTML =
+                    "<b>Correct!</b><br>" + question.explanation;
+
+            } else {
+
+                feedback.innerHTML =
+                    "<b>Not quite!</b><br>" +
+                    "The correct answer is: " +
+                    question.options[question.correct] +
+                    "<br><br>" + question.explanation;
+
+            }
+
+            feedback.style.display = "block";
+
+            document.getElementById("next-button").disabled = false;
+
+            let radios = document.querySelectorAll(
+                'input[name="answer"]'
+            );
+
+            radios.forEach(function(radio) {
+                radio.disabled = true;
+            });
+
+        }
+
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                loadQuestion();
+
+            } else {
+
+                showResult();
+
+            }
+
+        }
+
+
+        function showResult() {
+
+            document.getElementById("progress").style.display = "none";
+            document.getElementById("question").style.display = "none";
+            document.getElementById("options").style.display = "none";
+            document.getElementById("feedback").style.display = "none";
+            document.getElementById("next-button").style.display = "none";
+
+            document.getElementById("quiz-result").style.display = "block";
+
+            document.getElementById("score").innerText =
+                "Your Score: " + totalScore + " / " + questions.length;
+
+            let message = "";
+
+            if (totalScore === 8) {
+
+                message = "Excellent! You have a strong understanding of equality and allyship. Keep practising these values.";
+
+            } else if (totalScore >= 5) {
+
+                message = "Good effort! You understand many important ideas. Explore the learning sections to strengthen your knowledge.";
+
+            } else {
+
+                message = "This is a great starting point. Revisit the sections above and keep learning about equality and respect.";
+
+            }
+
+            document.getElementById("result-message").innerText = message;
+
+        }
+
+
+        function restartQuiz() {
+
+            currentQuestion = 0;
+            totalScore = 0;
+
+            document.getElementById("progress").style.display = "block";
+            document.getElementById("question").style.display = "block";
+            document.getElementById("options").style.display = "block";
+            document.getElementById("next-button").style.display = "inline-block";
+
+            document.getElementById("quiz-result").style.display = "none";
+
+            loadQuestion();
+
+        }
+
+
+        // PERSONAL EQUALITY COMMITMENT
+
+        function makeCommitment() {
+
+            let selected = document.querySelectorAll(".promise:checked");
+
+            let result = document.getElementById("commitment-result");
+
+            if (selected.length === 0) {
+
+                result.innerHTML =
+                    "Please select at least one commitment to continue.";
+
+                result.style.display = "block";
+
+                return;
+            }
+
+            let statement = "<h3>My Commitment to Equality</h3>";
+
+            statement +=
+                "I choose to contribute to a more respectful and equal world.<br><br>";
+
+            selected.forEach(function(item) {
+
+                statement += "&#10003; " + item.value + "<br>";
+
+            });
+
+            statement +=
+                "<br><b>Small actions can create meaningful change.</b>";
+
+            result.innerHTML = statement;
+
+            result.style.display = "block";
+
+        }
+
+
+        // START THE QUIZ
+
+        loadQuestion();
+
+    </script>
+
+</body>
+</html>
